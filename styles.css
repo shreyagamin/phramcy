@@ -1,0 +1,298 @@
+/* style.css
+   Clean, responsive styling using CSS Grid/Flexbox + animations.
+   Uses CSS variables for theming and supports dark mode.
+*/
+
+/* ========== Variables & Reset ========== */
+:root{
+    --bg: #f7fbf9;
+    --card: #ffffff;
+    --text: #0b2a24;
+    --muted: #556b63;
+    --accent: #2e8b57;
+    --accent-2: #3ba77a;
+    --glass: rgba(255,255,255,0.6);
+    --shadow: 0 6px 20px rgba(10,30,20,0.06);
+    --radius: 12px;
+    --transition: 220ms cubic-bezier(.2,.9,.3,1);
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  
+  /* Dark theme overrides */
+  :root.dark{
+    --bg: #07120f;
+    --card: #0c1a18;
+    --text: #e6f6ef;
+    --muted: #9ccfbf;
+    --accent: #2bb673;
+    --accent-2: #28a66a;
+    --glass: rgba(255,255,255,0.02);
+    --shadow: 0 6px 20px rgba(0,0,0,0.6);
+  }
+  
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  
+  /* Utility container */
+  .container{
+    max-width:1100px;
+    margin:0 auto;
+    padding:1.25rem;
+  }
+  
+  /* ========== Header ========== */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:40;
+    backdrop-filter: blur(6px);
+    background:linear-gradient(to right, rgba(255,255,255,0.6), rgba(255,255,255,0.3));
+    border-bottom:1px solid rgba(0,0,0,0.04);
+  }
+  :root.dark .site-header{
+    background:linear-gradient(90deg, rgba(12,26,24,0.8), rgba(12,26,24,0.6));
+    border-bottom:1px solid rgba(255,255,255,0.04);
+  }
+  
+  .header-inner{
+    display:flex;
+    gap:1rem;
+    align-items:center;
+    justify-content:space-between;
+  }
+  
+  /* Brand */
+  .brand{display:flex;gap:0.75rem;align-items:center}
+  .logo svg{border-radius:8px;display:block}
+  .site-title{font-weight:700;font-family:"Poppins",sans-serif}
+  .site-tag{font-size:0.8rem;color:var(--muted)}
+  
+  /* Nav */
+  .nav ul{display:flex;gap:1rem;list-style:none;margin:0;padding:0}
+  .nav a{color:var(--text);text-decoration:none;padding:0.5rem;border-radius:8px;transition:var(--transition)}
+  .nav a:hover{background:var(--glass)}
+  
+  /* Header actions */
+  .header-actions{display:flex;gap:0.5rem;align-items:center}
+  .icon-btn{
+    border:0;background:none;padding:0.45rem;border-radius:10px;cursor:pointer;font-size:1.05rem;
+  }
+  .cart{position:relative}
+  .cart-count{
+    position:absolute;right:-6px;top:-6px;background:var(--accent);color:#fff;border-radius:999px;padding:0.15rem 0.45rem;font-size:0.75rem;border:2px solid var(--card);
+    transform:scale(1);transition:transform 150ms ease;
+  }
+  
+  /* Hamburger */
+  .hamburger{display:none;width:42px;height:42px;border-radius:10px;border:0;background:var(--card);cursor:pointer}
+  .hamburger span{display:block;height:2px;background:var(--text);margin:6px 10px;border-radius:2px;transition:all 180ms}
+  
+  /* ========== Hero ========== */
+  .hero{padding:2.25rem 0}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 360px;
+    gap:2rem;
+    align-items:center;
+  }
+  .hero-content h1{font-size:1.85rem;margin:0 0 0.4rem}
+  .hero-content p{color:var(--muted);margin:0 0 1rem}
+  .search-wrap{display:flex;gap:0.5rem;align-items:center}
+  .search-wrap input[type="search"]{
+    flex:1;padding:0.9rem;border-radius:10px;border:1px solid rgba(0,0,0,0.06);background:var(--card);box-shadow:var(--shadow);
+  }
+  .search-wrap select{padding:0.85rem;border-radius:10px;border:1px solid rgba(0,0,0,0.06)}
+  .btn-outline{padding:0.8rem 1rem;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+  .hero-highlights{display:flex;gap:1rem;margin-top:1rem;color:var(--muted)}
+  .hero-visual{display:flex;justify-content:center;align-items:center}
+  .medicine-art{width:100%;max-width:300px;}
+  
+  /* ========== Sections ========== */
+  .section{padding:2rem 0}
+  .section-title{font-family:"Poppins",sans-serif;margin-bottom:1rem;font-size:1.25rem}
+  
+  /* Categories */
+  .categories-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+  .cat-card{
+    display:flex;flex-direction:column;align-items:center;gap:0.5rem;padding:1rem;border-radius:12px;background:var(--card);box-shadow:var(--shadow);cursor:pointer;border:1px solid rgba(0,0,0,0.03);
+    transition:transform var(--transition), box-shadow var(--transition);
+  }
+  .cat-card:hover{transform:translateY(-6px)}
+  .cat-ic{font-size:1.35rem;color:var(--accent)}
+  
+  /* Products grid */
+  .products-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1rem;
+  }
+  .product-card{
+    background:var(--card);border-radius:14px;padding:1rem;box-shadow:var(--shadow);display:flex;gap:1rem;align-items:center;transition:transform var(--transition);
+  }
+  .product-card:hover{transform:translateY(-6px)}
+  .product-thumb{width:84px;height:84px;border-radius:10px;background:linear-gradient(180deg,#eaf7f1,#d8efe5);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:0.95rem}
+  .product-info h4{margin:0 0 0.35rem}
+  .product-info p{margin:0;color:var(--muted);font-size:0.9rem}
+  .price{font-weight:700;margin-top:0.5rem}
+  .card-actions{margin-left:auto;display:flex;flex-direction:column;gap:0.5rem;align-items:flex-end}
+  
+  /* Buttons */
+  .btn-primary{background:var(--accent);color:#fff;padding:0.6rem 0.95rem;border-radius:10px;border:0;cursor:pointer}
+  .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.06);padding:0.5rem 0.8rem;border-radius:10px;cursor:pointer}
+  
+  /* About & Contact */
+  .about-contact{display:grid;grid-template-columns:1fr 420px;gap:1rem;align-items:start}
+  .about-card{background:var(--card);padding:1.2rem;border-radius:12px;box-shadow:var(--shadow)}
+  .contact-card{background:var(--card);padding:1.2rem;border-radius:12px;box-shadow:var(--shadow)}
+  .contact-card form label{display:block;margin-bottom:0.6rem;font-size:0.9rem;color:var(--muted)}
+  .contact-card input, .contact-card textarea{
+    width:100%;padding:0.6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.06);margin-top:0.25rem;background:transparent;
+  }
+  
+  /* Footer */
+  .site-footer{margin-top:2rem;padding:2rem 0;background:linear-gradient(180deg, rgba(0,0,0,0.02), transparent)}
+  .footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;color:var(--muted)}
+  .footer-bottom{border-top:1px solid rgba(0,0,0,0.04);padding-top:1rem;margin-top:1rem;text-align:center;color:var(--muted)}
+  
+  /* Modal */
+  .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(6,10,8,0.5);z-index:100}
+  .modal[aria-hidden="false"]{display:flex}
+  .modal-content{width:min(760px,96%);background:var(--card);border-radius:14px;padding:1rem;box-shadow:var(--shadow);position:relative}
+  .modal-close{position:absolute;right:12px;top:8px;border:0;background:none;font-size:1.4rem;cursor:pointer}
+  .modal-body{display:flex;gap:1rem;align-items:flex-start}
+  .modal-thumb{width:160px;height:160px;border-radius:12px;background:linear-gradient(180deg,#f0faf4,#e2f5eb);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+  
+  /* Toast */
+  .toast{position:fixed;right:18px;bottom:18px;background:var(--card);padding:0.6rem 1rem;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:200}
+  
+  /* Responsive */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr 260px}
+    .categories-grid{grid-template-columns:repeat(3,1fr)}
+    .products-grid{grid-template-columns:repeat(2,1fr)}
+    .about-contact{grid-template-columns:1fr}
+  }
+  
+  @media (max-width:720px){
+    .nav{display:none}
+    .hamburger{display:block}
+    .hero-grid{grid-template-columns:1fr}
+    .categories-grid{grid-template-columns:repeat(2,1fr)}
+    .products-grid{grid-template-columns:1fr}
+    .site-header{padding:0.5rem 0}
+  }
+  
+  /* small polish */
+  a{color:inherit}
+  ul{margin:0;padding:0}
+  button:focus, input:focus, textarea:focus {outline:3px solid rgba(46,139,87,0.16);outline-offset:2px}
+  /* Default Light Theme */
+body {
+    background: #f9f9f9;
+    color: #222;
+    transition: background 0.3s, color 0.3s;
+  }
+  
+  /* Dark Theme */
+  body.dark-mode {
+    background: #1e1e1e;
+    color: #eee;
+  }
+  
+  /* Toggle button style */
+  #theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: inherit;
+  }
+  #theme-toggle {
+    background: var(--card);
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  
+  #theme-toggle:hover {
+    background: var(--glass);
+    transform: rotate(10deg);
+  }
+#theme-toggle {
+    background: var(--card, #ffffff); /* Fallback to white if --card is not defined */
+    border: 1px solid rgba(0, 0, 0, 0.1); /* Slightly darker border for better visibility */
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--icon-color, #000); /* Default icon color to black */
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+#theme-toggle:hover {
+    background: var(--glass, rgba(255, 255, 255, 0.2)); /* Fallback to translucent white */
+    transform: rotate(10deg);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* More pronounced shadow on hover */
+}<button id="theme-toggle">
+    🌙 <!-- Fallback emoji for moon icon -->
+</button>
+<div id="notification-icon">
+    🔔 <!-- Fallback emoji for bell icon -->
+</div><div id="notification-icon">
+    <i class="fas fa-bell"></i> <!-- Example notification icon -->
+</div>#theme-toggle i, #notification-icon i {
+    font-size: 1.2rem; /* Adjust size as needed */
+    color: var(--icon-color, #000); /* Default to black */
+}<button id="theme-toggle">
+    <i class="fas fa-moon"></i> <!-- Example icon -->
+</button><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Icons</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        #theme-toggle, #notification-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border: 1px solid #ccc;
+            border-radius: 50%;
+            background: #fff;
+            color: #000;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <button id="theme-toggle">
+        <i class="fas fa-moon"></i>
+    </button>
+    <div id="notification-icon">
+        <i class="fas fa-bell"></i>
+    </div>
+</body>
+</html>  

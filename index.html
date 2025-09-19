@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PharmHub — Your Trusted Pharmacy</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (icons) -->
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+  <!-- Note: If offline, icons will fallback to basic text, site still works. Replace 'yourkitid' with a valid kit id to load FA or use local icons. -->
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <!-- Inline SVG logo for offline availability -->
+        <div class="logo">
+          <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="4" fill="#2e8b57"/>
+            <path d="M8 12h8M12 8v8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="site-title">PharmHub</div>
+          <div class="site-tag">Health. Trust. Care.</div>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav">
+
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle">
+        <i class="fas fa-moon"></i>
+      </button>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+
+        <div class="cart" title="Cart">
+          <button id="cart-btn" class="icon-btn" aria-label="Open cart">
+            <i class="fas fa-shopping-cart" aria-hidden="true"></i>
+          </button>
+          <span id="cart-count" class="cart-count">0</span>
+        </div>
+
+        <button id="hamburger" class="hamburger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <h1>PharmHub — Medicines delivered with care</h1>
+          <p>Search trusted medicines, read details, and add to your cart in a few clicks.</p>
+
+          <div class="search-wrap">
+            <input type="search" id="search-input" placeholder="Search medicine (e.g., Paracetamol, Vitamin D, Insulin)"/>
+            <select id="category-filter" aria-label="Filter by category">
+              <option value="">All Categories</option>
+              <option value="Pain Relief">Pain Relief</option>
+              <option value="Diabetes Care">Diabetes Care</option>
+              <option value="Baby Care">Baby Care</option>
+              <option value="Vitamins">Vitamins</option>
+              <option value="Personal Care">Personal Care</option>
+            </select>
+            <button id="search-clear" class="btn-outline">Clear</button>
+          </div>
+
+          <div class="hero-highlights">
+            <div><i class="fas fa-shipping-fast"></i> Fast delivery</div>
+            <div><i class="fas fa-prescription"></i> Trusted brands</div>
+            <div><i class="fas fa-user-md"></i> Pharmacist support</div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <!-- Decorative medicine bottle illustration (SVG inline so offline friendly) -->
+          <svg viewBox="0 0 200 280" class="medicine-art">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1">
+                <stop offset="0%" stop-color="#e8f8f0"/>
+                <stop offset="100%" stop-color="#c8efe0"/>
+              </linearGradient>
+            </defs>
+            <rect x="30" y="40" width="140" height="180" rx="16" fill="url(#g1)" stroke="#2e8b57" stroke-width="4"/>
+            <rect x="70" y="8" width="60" height="40" rx="8" fill="#2e8b57"/>
+            <circle cx="100" cy="130" r="32" fill="#fff"/>
+            <path d="M85 126 h30 M100 115 v30" stroke="#2e8b57" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="section container">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="categories-grid" role="list">
+        <!-- Category card template -->
+        <button class="cat-card" data-cat="Pain Relief"> 
+          <div class="cat-ic"><i class="fas fa-pills"></i></div>
+          <div class="cat-name">Pain Relief</div>
+        </button>
+
+        <button class="cat-card" data-cat="Diabetes Care">
+          <div class="cat-ic"><i class="fas fa-syringe"></i></div>
+          <div class="cat-name">Diabetes Care</div>
+        </button>
+
+        <button class="cat-card" data-cat="Baby Care">
+          <div class="cat-ic"><i class="fas fa-baby"></i></div>
+          <div class="cat-name">Baby Care</div>
+        </button>
+
+        <button class="cat-card" data-cat="Vitamins">
+          <div class="cat-ic"><i class="fas fa-capsules"></i></div>
+          <div class="cat-name">Vitamins</div>
+        </button>
+
+        <button class="cat-card" data-cat="Personal Care">
+          <div class="cat-ic"><i class="fas fa-hand-holding-heart"></i></div>
+          <div class="cat-name">Personal Care</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="featured" class="section container">
+      <h2 class="section-title">Featured Medicines</h2>
+
+      <div id="products-grid" class="products-grid">
+        <!-- Product cards injected by script.js from placeholder data -->
+      </div>
+    </section>
+
+    <!-- About & Contact -->
+    <section id="about" class="section container about-contact">
+      <div class="about-card">
+        <h3>About Us</h3>
+        <p>PharmHub is dedicated to making quality healthcare accessible. We curate authentic medicines and reliable guidance so you can focus on recovery and well-being.</p>
+        <ul>
+          <li>Licensed pharmacists</li>
+          <li>Secure orders</li>
+          <li>Fast & discreet delivery</li>
+        </ul>
+      </div>
+
+      <div id="contact" class="contact-card">
+        <h3>Contact Us</h3>
+        <form id="contact-form" novalidate>
+          <label>
+            Name
+            <input type="text" id="contact-name" required placeholder="Your name">
+          </label>
+          <label>
+            Email
+            <input type="email" id="contact-email" required placeholder="name@example.com">
+          </label>
+          <label>
+            Message
+            <textarea id="contact-message" rows="4" required placeholder="How can we help?"></textarea>
+          </label>
+          <button type="submit" class="btn-primary">Send Message</button>
+          <div id="contact-status" class="contact-status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>PharmHub</h4>
+        <p>Reliable medicines. Compassionate care.</p>
+      </div>
+      <div>
+        <h5>Links</h5>
+        <ul>
+          <li><a href="#featured">Featured</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#contact">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Follow</h5>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <p>help@pharmhub.example</p>
+        <p>+91 99999 99999</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <small>&copy; <span id="year"></span> PharmHub. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- Modal for product details -->
+  <div id="product-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      <div class="modal-body" id="modal-body">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Basic toast message -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
